@@ -1,0 +1,6 @@
+{
+  "name": "Завод 13: Смена",
+  "description": "3D survival horror inspired by Alien: Isolation. Sanya must collect 3 fuses, restore substation power, and escape Factory #13 while hunted by Denis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

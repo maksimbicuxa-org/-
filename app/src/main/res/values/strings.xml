@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Завод 13: Смена</string>
+    <string name="game_title">ДЕНИС</string>
+    <string name="game_subtitle">ПОСЛЕДНЯЯ СМЕНА</string>
+    <string name="menu_eyebrow">24 ОКТЯБРЯ 2007 • 03:17 • МЕТАЛЛУРГИЧЕСКИЙ ЗАВОД №13</string>
+    <string name="menu_desc">Ночная смена закончилась. Цеха пусты, проходная обесточена. В темноте между печами ходит бригадир Денис. Найди 3 предохранителя, запусти подстанцию и выберись живым.</string>
+    <string name="btn_start_shift">НАЧАТЬ СМЕНУ</string>
+    <string name="btn_watch_intro">КАТСЦЕНА</string>
+    <string name="btn_settings">НАСТРОЙКИ</string>
+    <string name="btn_skip">ПРОПУСТИТЬ</string>
+    <string name="btn_resume">ПРОДОЛЖИТЬ</string>
+    <string name="btn_restart">ЕЩЁ РАЗ</string>
+    <string name="btn_main_menu">В МЕНЮ</string>
+    <string name="btn_new_shift">НОВАЯ СМЕНА</string>
+    <string name="btn_close">ЗАКРЫТЬ</string>
+    <string name="death_eyebrow">НЕСЧАСТНЫЙ СЛУЧАЙ НА ПРОИЗВОДСТВЕ</string>
+    <string name="death_title">ПОЙМАН</string>
+    <string name="death_subtitle">ДЕНИС ТЕБЯ НАШЁЛ</string>
+    <string name="death_desc">Саня был хорошим слесарем. Но бегал медленнее бригадира.</string>
+    <string name="win_eyebrow">СМЕНА ЗАВЕРШЕНА • 04:12</string>
+    <string name="win_title">СБЕЖАЛ!</string>
+    <string name="win_subtitle">ВОРОТА ЗАВОДА ПОЗАДИ</string>
+    <string name="win_desc">Саня вырвался в октябрьскую ночь. Денис остался в пустом цеху без премии.</string>
+    <string name="hud_objective_label">ТЕКУЩАЯ ЗАДАЧА</string>
+    <string name="hud_stamina">ВЫНОСЛИВОСТЬ</string>
+    <string name="hud_battery">ФОНАРИК</string>
+    <string name="hud_tracker">ДЕТЕКТОР ДВИЖЕНИЯ</string>
+    <string name="cd_pause">Пауза</string>
+    <string name="cd_flashlight">Фонарик</string>
+    <string name="cd_crouch">Присесть</string>
+    <string name="cd_sprint">Бег</string>
+    <string name="cd_interact">Действие</string>
+    <string name="cd_shout">Крикнуть Денису</string>
+    <string name="cd_tracker">Переключить детектор движения</string>
+    <string name="cd_menu_bg">Фон коридора заброшенного завода №13</string>
+</resources>

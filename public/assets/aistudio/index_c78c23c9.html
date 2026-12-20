@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДЕНИС: ПОСЛЕДНЯЯ СМЕНА — Завод №13</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="loading" class="overlay">
+        <div class="loading-box">
+            <div class="warning">ЗАВОД №13 • ИНИЦИАЛИЗАЦИЯ СМЕНЫ</div>
+            <h1>ДЕНИС</h1>
+            <div class="loading-sub">ГЕНЕРАЦИЯ ЦЕХОВ, PBR-ТЕКСТУР И ОСВЕЩЕНИЯ</div>
+            <div class="loading-bar-wrap"><div id="loading-bar"></div></div>
+            <div id="loading-text">Подготовка территории 260×300 м...</div>
+        </div>
+    </div>
+
+    <div id="menu" class="overlay">
+        <div class="menu-content">
+            <div class="warning">24 ОКТЯБРЯ 2007 • 03:17 • МЕТАЛЛУРГИЧЕСКИЙ ЗАВОД №13</div>
+            <h1>ДЕНИС</h1>
+            <h2>ПОСЛЕДНЯЯ СМЕНА</h2>
+            <p id="menu-desc">
+                Ночная смена давно закончилась. Цеха пусты, проходная обесточена.<br>
+                Оборудование ещё гудит в темноте, а между печами и складами ходит Денис.<br>
+                Найди три предохранителя, запусти подстанцию и выберись с завода.
+            </p>
+            <div class="menu-actions">
+                <button id="start">НАЧАТЬ СМЕНУ</button>
+                <button id="toggle-settings" class="btn-secondary">НАСТРОЙКИ</button>
+            </div>
+            <div id="settings-panel" class="hidden">
+                <label class="setting-row">
+                    <span>КАЧЕСТВО ГРАФИКИ</span>
+                    <select id="opt-quality">
+                        <option value="high">Высокое (Bloom + тени + эффекты)</option>
+                        <option value="medium" selected>Среднее (оптимально)</option>
+                        <option value="low">Низкое (максимум FPS)</option>
+                    </select>
+                </label>
+                <label class="setting-row">
+                    <span>ЯРКОСТЬ</span>
+                    <input id="opt-exposure" type="range" min="0.8" max="2.0" step="0.05" value="1.25">
+                </label>
+                <label class="setting-row">
+                    <span>ГРОМКОСТЬ</span>
+                    <input id="opt-volume" type="range" min="0" max="1" step="0.05" value="0.75">
+                </label>
+                <label class="setting-row">
+                    <span>ЧУВСТВИТЕЛЬНОСТЬ МЫШИ</span>
+                    <input id="opt-sens" type="range" min="0.0008" max="0.0045" step="0.0001" value="0.002">
+                </label>
+                <label class="setting-row">
+                    <span>ОЗВУЧКА ДИАЛОГОВ</span>
+                    <input id="opt-tts" type="checkbox" checked>
+                </label>
+            </div>
+            <div class="controls">
+                <span><b>WASD</b> — шаг</span>
+                <span><b>SHIFT</b> — бег</span>
+                <span><b>CTRL</b> — присесть</span>
+                <span><b>F</b> — фонарик</span>
+                <span><b>E</b> — действие</span>
+                <span><b>V</b> — крикнуть Денису</span>
+                <span><b>ESC</b> — пауза</span>
+            </div>
+            <div class="version">BUILD 0.5 / THREE.JS r170 / PBR &amp; POST-PROCESSING / 260×300m</div>
+        </div>
+    </div>
+
+    <div id="hud">
+        <div id="flash-overlay"></div>
+        <div id="danger"></div>
+        <div id="vignette"></div>
+        <div id="compass">
+            <span id="compass-dir">С</span>
+            <span id="compass-target">• ПОДСТАНЦИЯ: С • ПРОХОДНАЯ: Ю</span>
+        </div>
+        <div id="objective">
+            <small>ТЕКУЩАЯ ЗАДАЧА</small>
+            <div id="task">Найти 3 предохранителя</div>
+            <div id="counter">0 / 3</div>
+            <div id="hint-sites">Котельная • РМЦ • Насосная</div>
+        </div>
+        <div id="zone-banner"></div>
+        <div id="crosshair"></div>
+        <div id="interaction"></div>
+        <div id="subtitle"></div>
+        <div id="status">
+            <div class="status-title"><span>ВЫНОСЛИВОСТЬ</span><span id="stamina-val">100%</span></div>
+            <div class="bar"><div id="stamina"></div></div>
+            <div class="status-title"><span>ФОНАРИК [F]</span><span id="battery-val">100%</span></div>
+            <div class="bar"><div id="battery"></div></div>
+            <div class="status-row">
+                <span id="stealth-indicator">СТОЯ</span>
+                <span id="noise-indicator"></span>
+            </div>
+        </div>
+        <div id="location-box">
+            <div id="location">ЮЖНАЯ ПРОХОДНАЯ</div>
+            <div id="clock-display">03:17</div>
+        </div>
+        <div id="minimap-wrap">
+            <canvas id="minimap" width="150" height="170"></canvas>
+            <div class="minimap-label">СХЕМА ЗАВОДА №13</div>
+        </div>
+    </div>
+
+    <div id="death" class="overlay hidden">
+        <div class="menu-content">
+            <div class="warning">НЕСЧАСТНЫЙ СЛУЧАЙ НА ПРОИЗВОДСТВЕ</div>
+            <h1>ПИЗДЕЦ</h1>
+            <h2>ДЕНИС ТЕБЯ ПОЙМАЛ</h2>
+            <p>Саня был хорошим слесарем.<br>Но бегал медленнее бригадира.</p>
+            <div id="death-stats" class="stats-box"></div>
+            <button onclick="location.reload()">ЕЩЁ РАЗ</button>
+        </div>
+    </div>
+
+    <div id="win" class="overlay hidden">
+        <div class="menu-content">
+            <div class="warning">СМЕНА ЗАВЕРШЕНА</div>
+            <h1 class="win-title">СБЕЖАЛ!</h1>
+            <h2>ВОРОТА ЗАВОДА ПОЗАДИ</h2>
+            <p>Саня вырвался в октябрьскую ночь.<br>Денис остался в пустом цеху без премии.</p>
+            <div id="win-stats" class="stats-box"></div>
+            <button onclick="location.reload()">НОВАЯ СМЕНА</button>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+
+</body>
+</html>
